@@ -3,131 +3,1120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaomoji Rainy</title>
+    <meta name="description" content="These Rainy Days — a cozy kaomoji guessing game. Read the face, beat the clock, and weather the storm.">
+    <title>These Rainy Days — Kaomoji Rainy</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23172736'/%3E%3Cpath d='M9 19a5 5 0 0 1-.5-9.97A6.5 6.5 0 0 1 21 10.5a4.5 4.5 0 0 1-.5 8.97H9z' fill='%237ec4e8'/%3E%3Cpath d='M12 22.5v3M16 23v3M20 22.5v3' stroke='%23f0b35e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --sky-top: #101b26;
+            --sky-mid: #172736;
+            --sky-bottom: #203445;
+
+            --surface: rgba(20, 32, 44, 0.72);
+            --surface-raised: rgba(235, 243, 250, 0.06);
+            --surface-hover: rgba(235, 243, 250, 0.11);
+            --surface-sunk: rgba(8, 15, 22, 0.34);
+
+            --line: rgba(226, 238, 248, 0.12);
+            --line-strong: rgba(226, 238, 248, 0.24);
+
+            --ink: #edf3f8;
+            --ink-soft: #b2c3d1;
+            --ink-muted: #7f95a8;
+
+            --rain: #7ec4e8;
+            --rain-soft: rgba(126, 196, 232, 0.16);
+            --amber: #f0b35e;
+            --amber-soft: rgba(240, 179, 94, 0.16);
+            --sage: #58c99a;
+            --sage-soft: rgba(88, 201, 154, 0.16);
+            --coral: #ee7772;
+            --coral-soft: rgba(238, 119, 114, 0.16);
+
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-kaomoji: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Segoe UI', 'Noto Sans', sans-serif;
+
+            --radius-lg: 28px;
+            --radius-md: 18px;
+            --radius-sm: 14px;
+            --radius-pill: 999px;
+
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --shadow-card: 0 30px 70px -20px rgba(3, 9, 15, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            text-align: center;
-            background: linear-gradient(to bottom, #3498db, #2c3e50);
-            color: #ecf0f1;
+            font-family: var(--font-ui);
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse 75% 55% at 18% 8%, rgba(240, 179, 94, 0.09), transparent 60%),
+                radial-gradient(ellipse 65% 55% at 85% 90%, rgba(126, 196, 232, 0.11), transparent 60%),
+                linear-gradient(168deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 100%);
+            background-attachment: fixed;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
+            align-items: center;
             justify-content: center;
+            padding: 24px 16px;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-        #game-container {
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-        }
-        #kaomoji {
-            font-size: 48px;
-            margin: 20px 0;
-            background-color: rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            padding: 10px;
-        }
-        .emotion-btn {
-            background-color: #3498db;
-            border: none;
-            color: white;
-            padding: 12px 24px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 16px;
-            margin: 8px 4px;
-            cursor: pointer;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-        }
-        .emotion-btn:hover {
-            background-color: #2980b9;
-            transform: scale(1.05);
-        }
-        #result, #score, #lives, #timer {
-            margin-top: 15px;
-            font-weight: bold;
-        }
-        #game-over, #game-won {
-            display: none;
-            margin-top: 20px;
-            font-size: 24px;
-            color: #e74c3c;
-        }
-        #author {
-            font-style: italic;
-            margin-top: 5px;
-        }
-        #rainy-day {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-        #progress-bar {
-            width: 100%;
-            height: 20px;
-            background-color: #34495e;
-            border-radius: 10px;
-            margin-top: 20px;
-        }
-        #progress {
-            width: 0%;
-            height: 100%;
-            background-color: #2ecc71;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-        #hint-btn {
-            background-color: #f39c12;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        .rain {
+
+        /* Background rain canvas */
+        #rain-canvas {
             position: fixed;
-            top: -50px;
-            left: 0;
-            width: 2px;
-            height: 50px;
-            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #ffffff 100%);
-            animation: rain linear infinite;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
         }
-        @keyframes rain {
-            0% {
+
+        /* Subtle misty sheen at bottom of window */
+        .window-mist {
+            position: fixed;
+            inset: auto 0 0 0;
+            height: 22vh;
+            background: linear-gradient(to top, rgba(16, 28, 39, 0.55), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Main stage card */
+        #game-shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 540px;
+            background: var(--surface);
+            backdrop-filter: blur(22px) saturate(135%);
+            -webkit-backdrop-filter: blur(22px) saturate(135%);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: transform 0.35s var(--ease-out);
+        }
+
+        /* Slim progress bar inside active game screen */
+        .top-progress {
+            position: relative;
+            width: 100%;
+            height: 4px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .top-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--rain), var(--amber));
+            transition: width 0.45s var(--ease-out);
+        }
+
+        .shell-inner {
+            padding: 28px 30px 26px;
+        }
+
+        /* Shared utility */
+        .screen {
+            display: none;
+            animation: screenIn 0.42s var(--ease-out) both;
+        }
+
+        .screen.is-active {
+            display: block;
+        }
+
+        @keyframes screenIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
                 transform: translateY(0);
             }
-            100% {
-                transform: translateY(calc(100vh + 50px));
+        }
+
+        button {
+            font-family: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        /* Persistent top utility bar on intro / end */
+        .shell-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .brand-mark svg {
+            width: 16px;
+            height: 16px;
+            color: var(--rain);
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--line);
+            background: var(--surface-raised);
+            color: var(--ink-soft);
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+        }
+
+        .icon-btn:hover {
+            background: var(--surface-hover);
+            color: var(--ink);
+            border-color: var(--line-strong);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.94);
+        }
+
+        .icon-btn svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .icon-btn.is-muted {
+            color: var(--ink-muted);
+            opacity: 0.72;
+        }
+
+        /* Intro Screen */
+        .intro-body {
+            text-align: center;
+            padding: 8px 4px 4px;
+        }
+
+        .intro-mascot {
+            font-family: var(--font-kaomoji);
+            font-size: clamp(2rem, 6vw, 2.55rem);
+            color: var(--ink);
+            margin: 4px 0 22px;
+            letter-spacing: 0.02em;
+            display: inline-block;
+            animation: gentleBob 4.2s ease-in-out infinite;
+            text-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+            user-select: none;
+        }
+
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .intro-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 6.2vw, 2.6rem);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            margin: 0;
+            color: var(--ink);
+        }
+
+        .intro-author {
+            margin: 8px 0 0;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .intro-desc {
+            margin: 18px auto 26px;
+            max-width: 36ch;
+            font-size: 0.98rem;
+            line-height: 1.55;
+            color: var(--ink-soft);
+        }
+
+        .intro-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px 14px;
+            margin-top: 22px;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+
+        .meta-dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--ink-muted);
+            opacity: 0.6;
+        }
+
+        .best-line {
+            margin-top: 14px;
+            font-size: 0.84rem;
+            color: var(--amber);
+            font-weight: 600;
+            min-height: 1.2em;
+        }
+
+        /* Primary / secondary buttons */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 280px;
+            padding: 15px 28px;
+            border: none;
+            border-radius: var(--radius-pill);
+            background: var(--amber);
+            color: #161d24;
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            box-shadow: 0 12px 26px -10px rgba(240, 179, 94, 0.5);
+            transition: transform 0.2s var(--ease-out), background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #f5be6f;
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px -12px rgba(240, 179, 94, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--line-strong);
+            background: var(--surface-raised);
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-hover);
+            border-color: rgba(255, 255, 255, 0.34);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.97);
+        }
+
+        /* Active Game HUD */
+        .game-hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hud-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .hud-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .hud-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+        }
+
+        .hud-value {
+            font-size: 1.02rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hud-value .muted {
+            color: var(--ink-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .hud-divider {
+            width: 1px;
+            height: 26px;
+            background: var(--line);
+        }
+
+        .hud-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lives-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .heart-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--coral);
+            transition: transform 0.3s var(--ease-out), opacity 0.3s ease, color 0.3s ease;
+        }
+
+        .heart-icon.is-lost {
+            color: var(--ink-muted);
+            opacity: 0.25;
+            transform: scale(0.84);
+        }
+
+        .streak-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--amber);
+            background: var(--amber-soft);
+            padding: 3px 8px;
+            border-radius: var(--radius-pill);
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+            pointer-events: none;
+        }
+
+        .streak-tag.is-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Kaomoji stage */
+        .kaomoji-stage {
+            position: relative;
+            background: var(--surface-sunk);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-md);
+            padding: 34px 20px 26px;
+            text-align: center;
+            margin-bottom: 18px;
+            overflow: hidden;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .kaomoji-stage.is-correct {
+            border-color: rgba(88, 201, 154, 0.45);
+            background: rgba(20, 48, 42, 0.42);
+        }
+
+        .kaomoji-stage.is-wrong {
+            border-color: rgba(238, 119, 114, 0.45);
+            background: rgba(54, 24, 28, 0.42);
+            animation: gentleShake 0.34s ease;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            55% { transform: translateX(5px); }
+            80% { transform: translateX(-2px); }
+        }
+
+        .stage-prompt {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            letter-spacing: 0.03em;
+            margin: 0 0 14px;
+        }
+
+        #kaomoji {
+            font-family: var(--font-kaomoji);
+            font-size: clamp(2.15rem, 8.2vw, 3.35rem);
+            line-height: 1.3;
+            min-height: 1.35em;
+            margin: 0;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: keep-all;
+            white-space: nowrap;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            user-select: none;
+        }
+
+        #kaomoji.is-entering {
+            animation: kaomojiPop 0.22s var(--ease-out) both;
+        }
+
+        @keyframes kaomojiPop {
+            from {
+                opacity: 0.35;
+                transform: translateY(5px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        #kaomoji.is-compact {
+            font-size: clamp(1.55rem, 6.2vw, 2.35rem);
+        }
+
+        #result {
+            margin: 14px 0 0;
+            min-height: 1.4em;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            transition: color 0.2s ease;
+        }
+
+        #result.is-correct {
+            color: var(--sage);
+        }
+
+        #result.is-wrong {
+            color: var(--coral);
+        }
+
+        /* Timer bar along bottom of stage */
+        .timer-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .timer-track {
+            flex: 1;
+            height: 5px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .timer-fill {
+            height: 100%;
+            width: 100%;
+            border-radius: inherit;
+            background: var(--rain);
+            transform-origin: left center;
+            transition: width 1s linear, background-color 0.3s ease;
+        }
+
+        .timer-fill.is-warn {
+            background: var(--amber);
+        }
+
+        .timer-fill.is-danger {
+            background: var(--coral);
+        }
+
+        #timer-text {
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-muted);
+            min-width: 28px;
+            text-align: right;
+            transition: color 0.25s ease;
+        }
+
+        #timer-text.is-warn {
+            color: var(--amber);
+        }
+
+        #timer-text.is-danger {
+            color: var(--coral);
+        }
+
+        /* Answer Grid */
+        #buttons {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .emotion-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            background: var(--surface-raised);
+            color: var(--ink);
+            font-size: 0.96rem;
+            font-weight: 600;
+            text-transform: capitalize;
+            text-align: left;
+            transition:
+                transform 0.18s var(--ease-out),
+                background 0.18s ease,
+                border-color 0.18s ease,
+                opacity 0.22s ease,
+                color 0.18s ease;
+        }
+
+        .emotion-btn:hover:not(:disabled) {
+            background: var(--surface-hover);
+            border-color: var(--line-strong);
+            transform: translateY(-2px);
+        }
+
+        .emotion-btn:active:not(:disabled) {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .emotion-btn:disabled {
+            cursor: default;
+        }
+
+        .btn-key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--ink-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .btn-label {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-mark {
+            font-size: 0.95rem;
+            font-weight: 700;
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.2s ease, transform 0.22s var(--ease-out);
+        }
+
+        .emotion-btn.is-correct {
+            background: var(--sage-soft);
+            border-color: rgba(88, 201, 154, 0.6);
+            color: #c8f5e1;
+        }
+
+        .emotion-btn.is-correct .btn-key {
+            background: rgba(88, 201, 154, 0.25);
+            color: #c8f5e1;
+        }
+
+        .emotion-btn.is-correct .btn-mark {
+            opacity: 1;
+            transform: scale(1);
+            color: var(--sage);
+        }
+
+        .emotion-btn.is-wrong {
+            background: var(--coral-soft);
+            border-color: rgba(238, 119, 114, 0.6);
+            color: #ffd0ce;
+        }
+
+        .emotion-btn.is-wrong .btn-key {
+            background: rgba(238, 119, 114, 0.25);
+            color: #ffd0ce;
+        }
+
+        .emotion-btn.is-wrong .btn-mark {
+            opacity: 1;
+            transform: scale(1);
+            color: var(--coral);
+        }
+
+        .emotion-btn.is-dimmed {
+            opacity: 0.36;
+        }
+
+        .emotion-btn.is-eliminated {
+            opacity: 0.26;
+            text-decoration: line-through;
+            border-style: dashed;
+        }
+
+        /* Footer action row during active play */
+        .game-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 4px;
+        }
+
+        #hint-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(240, 179, 94, 0.32);
+            background: var(--amber-soft);
+            color: #f6cb8b;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.18s var(--ease-out);
+        }
+
+        #hint-btn:hover:not(:disabled) {
+            background: rgba(240, 179, 94, 0.24);
+            border-color: rgba(240, 179, 94, 0.5);
+            transform: translateY(-1px);
+        }
+
+        #hint-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        #hint-btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+
+        #hint-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .hint-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: var(--radius-pill);
+            background: rgba(240, 179, 94, 0.22);
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .text-link-btn {
+            background: none;
+            border: none;
+            padding: 6px 8px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            border-radius: 8px;
+            transition: color 0.18s ease, background 0.18s ease;
+        }
+
+        .text-link-btn:hover {
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* End screen */
+        .end-body {
+            text-align: center;
+            padding: 8px 4px 2px;
+        }
+
+        .end-kaomoji {
+            font-family: var(--font-kaomoji);
+            font-size: clamp(2rem, 7vw, 2.75rem);
+            margin: 6px 0 18px;
+            color: var(--ink);
+            user-select: none;
+        }
+
+        .end-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 5.5vw, 2.25rem);
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            margin: 0;
+            line-height: 1.12;
+        }
+
+        .end-title.is-win {
+            color: var(--sage);
+        }
+
+        .end-title.is-loss {
+            color: var(--coral);
+        }
+
+        .end-subtitle {
+            margin: 10px auto 26px;
+            max-width: 36ch;
+            font-size: 0.94rem;
+            color: var(--ink-soft);
+            line-height: 1.5;
+        }
+
+        .end-record {
+            margin: -14px 0 22px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--amber);
+            letter-spacing: 0.02em;
+            min-height: 1.2em;
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            padding: 18px 8px;
+            margin-bottom: 26px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-item-value {
+            font-size: 1.32rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink);
+        }
+
+        .stat-item-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .end-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .end-actions .btn-primary {
+            max-width: 220px;
+            flex: 1 1 180px;
+        }
+
+        .end-actions .btn-secondary {
+            flex: 0 1 auto;
+        }
+
+        /* Subtle keyboard hint beneath card on desktop (active game only) */
+        .keyboard-note {
+            position: relative;
+            z-index: 1;
+            margin-top: 16px;
+            font-size: 0.78rem;
+            color: rgba(205, 222, 236, 0.72);
+            text-align: center;
+            letter-spacing: 0.01em;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        body.is-playing .keyboard-note {
+            opacity: 1;
+        }
+
+        .keyboard-note kbd {
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1px solid rgba(226, 238, 248, 0.22);
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(237, 243, 248, 0.9);
+            margin: 0 2px;
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 520px) {
+            body {
+                padding: 16px 12px;
+            }
+
+            .shell-inner {
+                padding: 22px 18px 20px;
+            }
+
+            #buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-key, .keyboard-note {
+                display: none;
+            }
+
+            .kaomoji-stage {
+                padding: 28px 14px 22px;
+            }
+
+            .stats-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px 8px;
+            }
+
+            .hud-left {
+                gap: 10px;
+            }
+
+            .hud-divider {
+                height: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 <body>
-    <div id="game-container">
-        <h1>These Rainy Days </h1>
-        <p id="author">Written by Victor</p>
-        <div id="rainy-day">(︶︹︺) ☂ ☔</div>
-        <p id="kaomoji"></p>
-        <div id="buttons"></div>
-        <p id="result"></p>
-        <p id="score"></p>
-        <p id="lives"></p>
-        <p id="timer"></p>
-        <button id="hint-btn" onclick="useHint()">Use Hint (3 left)</button>
-        <div id="progress-bar"><div id="progress"></div></div>
-        <div id="game-over">Game Over! You've run out of lives.</div>
-        <div id="game-won">Congratulations! You've won the game!</div>
-    </div>
+    <canvas id="rain-canvas" aria-hidden="true"></canvas>
+    <div class="window-mist" aria-hidden="true"></div>
+
+    <main id="game-shell">
+        <div class="shell-inner">
+            <!-- INTRO SCREEN -->
+            <section id="screen-intro" class="screen is-active" aria-label="Start game">
+                <header class="shell-header">
+                    <span class="brand-mark">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+                            <path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>
+                        </svg>
+                        Kaomoji Rainy
+                    </span>
+                    <button type="button" class="icon-btn sound-toggle" aria-label="Toggle sound" title="Toggle sound"></button>
+                </header>
+
+                <div class="intro-body">
+                    <div class="intro-mascot" aria-hidden="true">(︶︹︺) ☂</div>
+                    <h1 class="intro-title">These Rainy Days</h1>
+                    <p class="intro-author">Written by Victor</p>
+                    <p class="intro-desc">Read the expression, guess the mood before the raindrop timer runs out, and chain streaks for bonus points.</p>
+                    <button type="button" id="start-btn" class="btn-primary">
+                        <span>Start Game</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <div class="best-line" id="intro-best"></div>
+                    <div class="intro-meta" aria-label="Game rules">
+                        <span>20 rounds</span>
+                        <span class="meta-dot" aria-hidden="true"></span>
+                        <span>3 lives</span>
+                        <span class="meta-dot" aria-hidden="true"></span>
+                        <span>3 hints</span>
+                        <span class="meta-dot" aria-hidden="true"></span>
+                        <span>10s timer</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GAME SCREEN -->
+            <section id="screen-game" class="screen" aria-label="Active game">
+                <header class="game-hud">
+                    <div class="hud-left">
+                        <div class="hud-stat">
+                            <span class="hud-label">Round</span>
+                            <span class="hud-value" id="round-display">1 <span class="muted">/ 20</span></span>
+                        </div>
+                        <div class="hud-divider" aria-hidden="true"></div>
+                        <div class="hud-stat">
+                            <span class="hud-label">Score</span>
+                            <span class="hud-value">
+                                <span id="score-display">0</span>
+                                <span class="streak-tag" id="streak-tag" aria-label="Current streak"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="hud-right">
+                        <div class="lives-row" id="lives-display" aria-label="Lives remaining"></div>
+                        <button type="button" class="icon-btn sound-toggle" aria-label="Toggle sound" title="Toggle sound"></button>
+                    </div>
+                </header>
+
+                <div class="top-progress" aria-hidden="true">
+                    <div class="top-progress-fill" id="progress"></div>
+                </div>
+
+                <div class="kaomoji-stage" id="kaomoji-stage">
+                    <p class="stage-prompt">What mood is this face?</p>
+                    <p id="kaomoji" aria-label="Kaomoji expression"></p>
+                    <p id="result" aria-live="polite"></p>
+                    <div class="timer-row" aria-label="Round timer">
+                        <div class="timer-track">
+                            <div class="timer-fill" id="timer-fill"></div>
+                        </div>
+                        <span id="timer-text">10s</span>
+                    </div>
+                </div>
+
+                <div id="buttons" role="group" aria-label="Emotion choices"></div>
+
+                <footer class="game-footer">
+                    <button type="button" id="hint-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                            <path d="M9 18h6"/><path d="M10 22h4"/>
+                        </svg>
+                        <span>Hint 50/50</span>
+                        <span class="hint-count" id="hint-count">3</span>
+                    </button>
+                    <button type="button" id="quit-btn" class="text-link-btn">End game</button>
+                </footer>
+            </section>
+
+            <!-- END SCREEN -->
+            <section id="screen-end" class="screen" aria-label="Game summary">
+                <header class="shell-header">
+                    <span class="brand-mark">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+                            <path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>
+                        </svg>
+                        Kaomoji Rainy
+                    </span>
+                    <button type="button" class="icon-btn sound-toggle" aria-label="Toggle sound" title="Toggle sound"></button>
+                </header>
+
+                <div class="end-body">
+                    <div class="end-kaomoji" id="end-kaomoji" aria-hidden="true"></div>
+                    <h2 class="end-title" id="end-title"></h2>
+                    <p class="end-subtitle" id="end-subtitle"></p>
+                    <p class="end-record" id="end-record"></p>
+
+                    <div class="stats-strip">
+                        <div class="stat-item">
+                            <span class="stat-item-value" id="stat-score">0</span>
+                            <span class="stat-item-label">Score</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-item-value" id="stat-accuracy">0%</span>
+                            <span class="stat-item-label">Accuracy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-item-value" id="stat-streak">0</span>
+                            <span class="stat-item-label">Streak</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-item-value" id="stat-best">0</span>
+                            <span class="stat-item-label">Best</span>
+                        </div>
+                    </div>
+
+                    <div class="end-actions">
+                        <button type="button" id="play-again-btn" class="btn-primary">Play Again</button>
+                        <button type="button" id="home-btn" class="btn-secondary">Title</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <p class="keyboard-note" aria-hidden="true">
+        Keys <kbd>1</kbd>–<kbd>4</kbd> to answer &nbsp;·&nbsp; <kbd>H</kbd> for hint
+    </p>
 
     <script>
-        const kaomoji_dict = {
+        const kaomojiDict = {
             "happy": ["(´･ω･`)", "(≧▽≦)", "(^▽^)", "(*^‿^*)", "ヽ(♡‿♡)ノ", "(⌒‿⌒)", "(*¯︶¯*)", "ヽ(•‿•)ノ"],
             "sad": ["(´；ω；`)", "(╥_╥)", "(T_T)", "(；へ：)", "(╯︵╰,)", "(っ˘̩╭╮˘̩)っ", "( ˘･_･˘)", "ಥ_ಥ"],
             "angry": ["(╬ಠ益ಠ)", "(>_<)", "(눈_눈)", "(-_-｡)", "ヽ(`⌒´メ)ノ", "ᕙ(⇀‸↼‶)ᕗ", "(╬ Ò﹏Ó)"],
@@ -135,7 +1124,7 @@
             "driving": ["ᕦ(ò_óˇ)ᕤ", "(づ￣ ³￣)づ", "┌(┌^o^)┐", "ε=ε=ε=ε=┌(;￣▽￣)┘"],
             "birthday": ["♪ヽ(^ᴗ^)ノ♪", "(≧◡≦)", "ヾ(^▽^*)))", "☆*:.｡.o(≧▽≦)o.｡.:*☆"],
             "singing": ["ヾ(⌐■_■)ノ♪", "ヘ(^_^ヘ)", "♪┗(＾0＾)┓♪", "♪(┌・。・)┌"],
-            "surprised": ["(°o°)", "(⊙_⊙)", "(°ロ°) !", "(⊙⊙)(☉_☉)", "щ(゜ロ゜щ)", "(ﾟﾛﾟ)", "(⊙⊙)(☉_☉)"],
+            "surprised": ["(°o°)", "(⊙_⊙)", "(°ロ°) !", "(⊙⊙)(☉_☉)", "щ(゜ロ゜щ)", "(ﾟﾛﾟ)"],
             "love": ["(♡‿♡)", "(๑♡⌓♡๑)", "(♥ω♥*)", "(´∀｀)♡", "( ˘ ³˘)♥", "(◍•ᴗ•◍)❤"],
             "sleepy": ["(￣ω￣) zzz", "(∪｡∪)｡｡｡zzz", "( ु⁎ᴗ_ᴗ⁎)ु.｡oO", "(ᴗ˳ᴗ)"],
             "studying": ["(￣へ￣)", "(⌐■_■)", "φ(．．;)", "( ﾟдﾟ)"],
@@ -147,142 +1136,557 @@
             "reading": ["(⌐■_■)", "(ノ_<。)", "(-_-;)・・・", "(⊃｡•́‿•̀｡)⊃"]
         };
 
-        let currentEmotion;
-        let score = 0;
-        let questionsAsked = 0;
-        let lives = 3;
-        let streak = 0;
-        let hintsLeft = 3;
-        let timer;
-        let timeLeft;
-        const totalQuestions = 20;
-        const winningScore = 15;
+        const TOTAL_QUESTIONS = 20;
+        const WINNING_SCORE = 15;
+        const MAX_LIVES = 3;
+        const MAX_HINTS = 3;
+        const ROUND_SECONDS = 10;
+        const NEXT_DELAY_MS = 1250;
+        const HIGH_SCORE_KEY = 'kaomoji-high-score';
+        const SOUND_KEY = 'kaomoji-sound-enabled';
 
-        function startGame() {
-            if (questionsAsked >= totalQuestions || lives <= 0) {
-                endGame();
-                return;
+        const HEART_SVG = `<svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        const SOUND_ON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+        const SOUND_OFF_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+        const state = {
+            screen: 'intro',
+            currentEmotion: '',
+            lastKaomoji: '',
+            choices: [],
+            score: 0,
+            correctCount: 0,
+            questionsAsked: 0,
+            lives: MAX_LIVES,
+            streak: 0,
+            bestStreak: 0,
+            hintsLeft: MAX_HINTS,
+            hintUsedThisRound: false,
+            locked: false,
+            timeLeft: ROUND_SECONDS,
+            timerId: null,
+            nextRoundId: null,
+            soundEnabled: localStorage.getItem(SOUND_KEY) !== 'false',
+            audioCtx: null
+        };
+
+        const els = {
+            screens: {
+                intro: document.getElementById('screen-intro'),
+                game: document.getElementById('screen-game'),
+                end: document.getElementById('screen-end')
+            },
+            progress: document.getElementById('progress'),
+            introBest: document.getElementById('intro-best'),
+            roundDisplay: document.getElementById('round-display'),
+            scoreDisplay: document.getElementById('score-display'),
+            streakTag: document.getElementById('streak-tag'),
+            livesDisplay: document.getElementById('lives-display'),
+            stage: document.getElementById('kaomoji-stage'),
+            kaomoji: document.getElementById('kaomoji'),
+            result: document.getElementById('result'),
+            timerFill: document.getElementById('timer-fill'),
+            timerText: document.getElementById('timer-text'),
+            buttons: document.getElementById('buttons'),
+            hintBtn: document.getElementById('hint-btn'),
+            hintCount: document.getElementById('hint-count'),
+            endKaomoji: document.getElementById('end-kaomoji'),
+            endTitle: document.getElementById('end-title'),
+            endSubtitle: document.getElementById('end-subtitle'),
+            endRecord: document.getElementById('end-record'),
+            statScore: document.getElementById('stat-score'),
+            statAccuracy: document.getElementById('stat-accuracy'),
+            statStreak: document.getElementById('stat-streak'),
+            statBest: document.getElementById('stat-best'),
+            soundToggles: Array.from(document.querySelectorAll('.sound-toggle'))
+        };
+
+        function shuffle(list) {
+            const arr = list.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getHighScore() {
+            const saved = parseInt(localStorage.getItem(HIGH_SCORE_KEY) || '0', 10);
+            return Number.isFinite(saved) && saved > 0 ? saved : 0;
+        }
+
+        function setScreen(name) {
+            state.screen = name;
+            document.body.classList.toggle('is-playing', name === 'game');
+            Object.entries(els.screens).forEach(([key, node]) => {
+                node.classList.toggle('is-active', key === name);
+            });
+            if (name === 'intro') {
+                els.progress.style.width = '0%';
+                const best = getHighScore();
+                els.introBest.textContent = best > 0 ? `Best score: ${best}` : '';
+            }
+        }
+
+        function clearTimers() {
+            if (state.timerId) {
+                clearInterval(state.timerId);
+                state.timerId = null;
+            }
+            if (state.nextRoundId) {
+                clearTimeout(state.nextRoundId);
+                state.nextRoundId = null;
+            }
+        }
+
+        /* Soft synthesized sounds (Web Audio API, no external files) */
+        function playTone(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!state.audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    state.audioCtx = new AudioCtx();
+                }
+                if (state.audioCtx.state === 'suspended') {
+                    state.audioCtx.resume();
+                }
+                const ctx = state.audioCtx;
+                const now = ctx.currentTime;
+
+                const tone = (freq, start, dur, gainPeak, oscType = 'sine') => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = oscType;
+                    osc.frequency.setValueAtTime(freq, now + start);
+                    gain.gain.setValueAtTime(0.0001, now + start);
+                    gain.gain.exponentialRampToValueAtTime(gainPeak, now + start + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + start);
+                    osc.stop(now + start + dur + 0.02);
+                };
+
+                if (type === 'correct') {
+                    tone(523.25, 0, 0.16, 0.06);
+                    tone(659.25, 0.07, 0.22, 0.055);
+                } else if (type === 'wrong') {
+                    tone(240, 0, 0.18, 0.05, 'triangle');
+                    tone(190, 0.09, 0.24, 0.045, 'triangle');
+                } else if (type === 'hint') {
+                    tone(440, 0, 0.12, 0.035);
+                } else if (type === 'win') {
+                    tone(523.25, 0, 0.2, 0.055);
+                    tone(659.25, 0.09, 0.2, 0.055);
+                    tone(783.99, 0.18, 0.36, 0.06);
+                }
+            } catch (_) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        function updateSoundButtons() {
+            els.soundToggles.forEach(btn => {
+                btn.innerHTML = state.soundEnabled ? SOUND_ON_SVG : SOUND_OFF_SVG;
+                btn.classList.toggle('is-muted', !state.soundEnabled);
+                btn.setAttribute('aria-pressed', String(!state.soundEnabled));
+                btn.setAttribute('aria-label', state.soundEnabled ? 'Mute sound' : 'Unmute sound');
+                btn.title = state.soundEnabled ? 'Mute sound' : 'Unmute sound';
+            });
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            localStorage.setItem(SOUND_KEY, String(state.soundEnabled));
+            updateSoundButtons();
+            if (state.soundEnabled) playTone('hint');
+        }
+
+        function renderLives() {
+            let html = '';
+            for (let i = 0; i < MAX_LIVES; i++) {
+                html += i < state.lives
+                    ? HEART_SVG
+                    : HEART_SVG.replace('heart-icon', 'heart-icon is-lost');
+            }
+            els.livesDisplay.innerHTML = html;
+            els.livesDisplay.setAttribute('aria-label', `${state.lives} of ${MAX_LIVES} lives remaining`);
+        }
+
+        function updateHud() {
+            const currentRound = state.locked
+                ? Math.max(1, Math.min(state.questionsAsked, TOTAL_QUESTIONS))
+                : Math.min(state.questionsAsked + 1, TOTAL_QUESTIONS);
+            els.roundDisplay.innerHTML = `${currentRound} <span class="muted">/ ${TOTAL_QUESTIONS}</span>`;
+            els.scoreDisplay.textContent = String(state.score);
+            els.progress.style.width = `${(state.questionsAsked / TOTAL_QUESTIONS) * 100}%`;
+
+            if (state.streak >= 2) {
+                els.streakTag.textContent = `${state.streak}×`;
+                els.streakTag.classList.add('is-visible');
+            } else {
+                els.streakTag.classList.remove('is-visible');
             }
 
-            const emotions = Object.keys(kaomoji_dict);
-            currentEmotion = emotions[Math.floor(Math.random() * emotions.length)];
-            const kaomoji = kaomoji_dict[currentEmotion][Math.floor(Math.random() * kaomoji_dict[currentEmotion].length)];
+            renderLives();
+            els.hintCount.textContent = String(state.hintsLeft);
+            els.hintBtn.disabled = state.locked || state.hintUsedThisRound || state.hintsLeft <= 0;
+        }
 
-            document.getElementById('kaomoji').textContent = kaomoji;
-            document.getElementById('result').textContent = '';
+        function renderTimer() {
+            const pct = Math.max(0, Math.min(100, (state.timeLeft / ROUND_SECONDS) * 100));
+            els.timerFill.style.width = `${pct}%`;
+            els.timerText.textContent = `${state.timeLeft}s`;
 
-            const incorrectEmotions = emotions.filter(e => e !== currentEmotion);
-            const shuffledIncorrect = incorrectEmotions.sort(() => 0.5 - Math.random());
-            const selectedEmotions = [currentEmotion, ...shuffledIncorrect.slice(0, 3)];
-            const shuffledEmotions = selectedEmotions.sort(() => 0.5 - Math.random());
+            const isDanger = state.timeLeft <= 3;
+            const isWarn = state.timeLeft <= 5 && state.timeLeft > 3;
 
-            const buttonsHtml = shuffledEmotions.map(emotion => 
-                `<button class="emotion-btn" onclick="checkAnswer('${emotion}')">${emotion}</button>`
-            ).join('');
-            document.getElementById('buttons').innerHTML = buttonsHtml;
-            updateStats();
-            startTimer();
+            els.timerFill.classList.toggle('is-danger', isDanger);
+            els.timerFill.classList.toggle('is-warn', isWarn);
+            els.timerText.classList.toggle('is-danger', isDanger);
+            els.timerText.classList.toggle('is-warn', isWarn);
         }
 
         function startTimer() {
-            timeLeft = 10;
-            clearInterval(timer);
-            timer = setInterval(() => {
-                timeLeft--;
-                document.getElementById('timer').textContent = `Time left: ${timeLeft}s`;
-                if (timeLeft <= 0) {
-                    clearInterval(timer);
+            clearInterval(state.timerId);
+            state.timeLeft = ROUND_SECONDS;
+            els.timerFill.style.transition = 'none';
+            renderTimer();
+            void els.timerFill.offsetWidth;
+            els.timerFill.style.transition = 'width 1s linear, background-color 0.3s ease';
+
+            state.timerId = setInterval(() => {
+                state.timeLeft--;
+                renderTimer();
+                if (state.timeLeft <= 0) {
+                    clearInterval(state.timerId);
+                    state.timerId = null;
                     checkAnswer('');
                 }
             }, 1000);
         }
 
+        function startGame() {
+            clearTimers();
+            state.score = 0;
+            state.correctCount = 0;
+            state.questionsAsked = 0;
+            state.lives = MAX_LIVES;
+            state.streak = 0;
+            state.bestStreak = 0;
+            state.hintsLeft = MAX_HINTS;
+            state.lastKaomoji = '';
+            setScreen('game');
+            nextRound();
+        }
+
+        function nextRound() {
+            if (state.questionsAsked >= TOTAL_QUESTIONS || state.lives <= 0) {
+                endGame();
+                return;
+            }
+
+            state.locked = false;
+            state.hintUsedThisRound = false;
+
+            const emotions = Object.keys(kaomojiDict);
+            state.currentEmotion = emotions[Math.floor(Math.random() * emotions.length)];
+
+            const pool = kaomojiDict[state.currentEmotion].filter(k => k !== state.lastKaomoji);
+            const chosenKaomoji = pool[Math.floor(Math.random() * pool.length)];
+            state.lastKaomoji = chosenKaomoji;
+
+            els.stage.style.transition = 'none';
+            els.stage.classList.remove('is-correct', 'is-wrong');
+            void els.stage.offsetWidth;
+            els.stage.style.transition = '';
+            els.result.textContent = '';
+            els.result.classList.remove('is-correct', 'is-wrong');
+
+            els.kaomoji.classList.remove('is-entering', 'is-compact');
+            els.kaomoji.textContent = chosenKaomoji;
+            if (chosenKaomoji.length > 13) {
+                els.kaomoji.classList.add('is-compact');
+            }
+            void els.kaomoji.offsetWidth;
+            els.kaomoji.classList.add('is-entering');
+
+            const incorrect = shuffle(emotions.filter(e => e !== state.currentEmotion)).slice(0, 3);
+            state.choices = shuffle([state.currentEmotion, ...incorrect]);
+
+            els.buttons.innerHTML = state.choices.map((emotion, idx) => `
+                <button type="button" class="emotion-btn" data-emotion="${emotion}" data-index="${idx}">
+                    <span class="btn-key" aria-hidden="true">${idx + 1}</span>
+                    <span class="btn-label">${emotion}</span>
+                    <span class="btn-mark" aria-hidden="true"></span>
+                </button>
+            `).join('');
+
+            updateHud();
+            startTimer();
+        }
+
         function checkAnswer(selectedEmotion) {
-            clearInterval(timer);
-            questionsAsked++;
-            if (selectedEmotion === currentEmotion) {
-                score++;
-                streak++;
-                const bonus = Math.floor(streak / 3);
-                score += bonus;
-                document.getElementById('result').textContent = `Correct! ${bonus > 0 ? `Streak bonus: +${bonus}` : ''}`;
-                // playSound('correct');  // Uncomment if you add sound functionality
+            if (state.locked || state.screen !== 'game') return;
+            state.locked = true;
+            clearInterval(state.timerId);
+            state.timerId = null;
+            state.questionsAsked++;
+
+            const isCorrect = selectedEmotion === state.currentEmotion;
+            const buttons = Array.from(els.buttons.querySelectorAll('.emotion-btn'));
+
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                const emotion = btn.dataset.emotion;
+                const mark = btn.querySelector('.btn-mark');
+                if (emotion === state.currentEmotion) {
+                    btn.classList.add('is-correct');
+                    mark.textContent = '✓';
+                } else if (emotion === selectedEmotion) {
+                    btn.classList.add('is-wrong');
+                    mark.textContent = '✕';
+                } else {
+                    btn.classList.add('is-dimmed');
+                }
+            });
+
+            if (isCorrect) {
+                state.score++;
+                state.correctCount++;
+                state.streak++;
+                state.bestStreak = Math.max(state.bestStreak, state.streak);
+                const bonus = Math.floor(state.streak / 3);
+                state.score += bonus;
+
+                els.stage.classList.add('is-correct');
+                els.result.classList.add('is-correct');
+                els.result.textContent = bonus > 0
+                    ? `Spot on! +${bonus} streak bonus`
+                    : 'Spot on!';
+                playTone('correct');
             } else {
-                lives--;
-                streak = 0;
-                document.getElementById('result').textContent = `Wrong. It was ${currentEmotion}.`;
-                // playSound('incorrect');  // Uncomment if you add sound functionality
+                state.lives = Math.max(0, state.lives - 1);
+                state.streak = 0;
+
+                els.stage.classList.add('is-wrong');
+                els.result.classList.add('is-wrong');
+                els.result.textContent = selectedEmotion === ''
+                    ? `Time's up — it was ${state.currentEmotion}`
+                    : `Not quite — it was ${state.currentEmotion}`;
+                playTone('wrong');
             }
-            updateStats();
-            setTimeout(startGame, 1500);
-        }
 
-        function updateStats() {
-            document.getElementById('score').textContent = `Score: ${score}/${questionsAsked}`;
-            document.getElementById('lives').textContent = `Lives: ${'❤️'.repeat(lives)}`;
-            document.getElementById('progress').style.width = `${(questionsAsked / totalQuestions) * 100}%`;
-        }
-
-        function endGame() {
-            clearInterval(timer);
-            document.getElementById('buttons').innerHTML = '';
-            document.getElementById('kaomoji').textContent = '';
-            if (lives <= 0) {
-                document.getElementById('game-over').style.display = 'block';
-            } else if (score >= winningScore) {
-                document.getElementById('game-won').style.display = 'block';
-            }
-            document.getElementById('buttons').innerHTML = '<button class="emotion-btn" onclick="resetGame()">Play Again</button>';
-            updateHighScore();
-        }
-
-        function resetGame() {
-            score = 0;
-            questionsAsked = 0;
-            lives = 3;
-            streak = 0;
-            hintsLeft = 3;
-            document.getElementById('game-over').style.display = 'none';
-            document.getElementById('game-won').style.display = 'none';
-            document.getElementById('hint-btn').textContent = `Use Hint (${hintsLeft} left)`;
-            startGame();
+            updateHud();
+            state.nextRoundId = setTimeout(nextRound, NEXT_DELAY_MS);
         }
 
         function useHint() {
-            if (hintsLeft > 0) {
-                hintsLeft--;
-                const correctButton = Array.from(document.querySelectorAll('.emotion-btn'))
-                    .find(button => button.textContent === currentEmotion);
-                if (correctButton) {
-                    correctButton.style.backgroundColor = '#e74c3c';
+            if (state.locked || state.hintUsedThisRound || state.hintsLeft <= 0 || state.screen !== 'game') return;
+            state.hintsLeft--;
+            state.hintUsedThisRound = true;
+
+            const wrongButtons = shuffle(
+                Array.from(els.buttons.querySelectorAll('.emotion-btn'))
+                    .filter(btn => btn.dataset.emotion !== state.currentEmotion && !btn.disabled)
+            );
+
+            wrongButtons.slice(0, 2).forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('is-eliminated');
+            });
+
+            playTone('hint');
+            updateHud();
+        }
+
+        function endGame(quitEarly = false) {
+            clearTimers();
+            state.locked = true;
+            els.progress.style.width = `${(state.questionsAsked / TOTAL_QUESTIONS) * 100}%`;
+
+            const prevBest = getHighScore();
+            const isNewRecord = state.score > prevBest;
+            const bestScore = isNewRecord ? state.score : prevBest;
+            if (isNewRecord) {
+                localStorage.setItem(HIGH_SCORE_KEY, String(state.score));
+            }
+
+            const accuracy = state.questionsAsked > 0
+                ? Math.round((state.correctCount / state.questionsAsked) * 100)
+                : 0;
+
+            els.endTitle.classList.remove('is-win', 'is-loss');
+
+            if (quitEarly) {
+                els.endKaomoji.textContent = '( ˘･_･˘)';
+                els.endTitle.textContent = 'Shower paused';
+                els.endSubtitle.textContent = state.questionsAsked === 0
+                    ? 'You stepped out before round 1. Jump back in whenever you like.'
+                    : `You wrapped up after ${state.questionsAsked} ${state.questionsAsked === 1 ? 'round' : 'rounds'}. Ready for another go?`;
+            } else if (state.lives <= 0) {
+                els.endKaomoji.textContent = '(╥_╥)';
+                els.endTitle.textContent = 'Caught in the rain';
+                els.endTitle.classList.add('is-loss');
+                els.endSubtitle.textContent = `You ran out of lives on round ${state.questionsAsked}. Take a breath and try another shower.`;
+            } else if (state.score >= WINNING_SCORE) {
+                els.endKaomoji.textContent = 'ヽ(≧▽≦)ノ';
+                els.endTitle.textContent = 'Blue skies ahead!';
+                els.endTitle.classList.add('is-win');
+                els.endSubtitle.textContent = `You cleared the storm with ${state.correctCount} right out of ${state.questionsAsked} rounds.`;
+                playTone('win');
+            } else {
+                els.endKaomoji.textContent = '( ˘･_･˘)';
+                els.endTitle.textContent = 'A passing shower';
+                els.endSubtitle.textContent = `You finished all ${state.questionsAsked} rounds. Reach ${WINNING_SCORE} points to clear the storm.`;
+            }
+
+            els.endRecord.textContent = isNewRecord ? 'New personal best!' : '';
+            els.statScore.textContent = String(state.score);
+            els.statAccuracy.textContent = `${accuracy}%`;
+            els.statStreak.textContent = String(state.bestStreak);
+            els.statBest.textContent = String(bestScore);
+
+            setScreen('end');
+        }
+
+        /* Event wiring */
+        document.getElementById('start-btn').addEventListener('click', startGame);
+        document.getElementById('play-again-btn').addEventListener('click', startGame);
+        document.getElementById('home-btn').addEventListener('click', () => {
+            clearTimers();
+            setScreen('intro');
+        });
+        document.getElementById('quit-btn').addEventListener('click', () => endGame(true));
+        els.hintBtn.addEventListener('click', useHint);
+        els.soundToggles.forEach(btn => btn.addEventListener('click', toggleSound));
+
+        els.buttons.addEventListener('click', (event) => {
+            const btn = event.target.closest('.emotion-btn');
+            if (!btn || btn.disabled) return;
+            checkAnswer(btn.dataset.emotion);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+            const key = event.key.toLowerCase();
+
+            if (state.screen === 'game' && !state.locked) {
+                if (['1', '2', '3', '4'].includes(key)) {
+                    const idx = Number(key) - 1;
+                    const btn = els.buttons.querySelector(`.emotion-btn[data-index="${idx}"]`);
+                    if (btn && !btn.disabled) {
+                        checkAnswer(btn.dataset.emotion);
+                    }
+                } else if (key === 'h') {
+                    useHint();
                 }
-                document.getElementById('hint-btn').textContent = `Use Hint (${hintsLeft} left)`;
+            } else if ((state.screen === 'intro' || state.screen === 'end') && key === 'enter') {
+                if (document.activeElement === document.body) {
+                    startGame();
+                }
             }
+        });
+
+        /* Smooth parallax canvas rain */
+        function initRain() {
+            const canvas = document.getElementById('rain-canvas');
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let drops = [];
+            let splashes = [];
+
+            function makeDrop(randomY = true) {
+                const depth = Math.random();
+                return {
+                    x: Math.random() * (width + 160) - 80,
+                    y: randomY ? Math.random() * height : -Math.random() * 140 - 20,
+                    len: 14 + depth * 26,
+                    speed: 5.5 + depth * 7.5,
+                    drift: -1.1 - depth * 0.9,
+                    alpha: 0.08 + depth * 0.22,
+                    width: 0.7 + depth * 0.9,
+                    depth
+                };
+            }
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const count = Math.min(110, Math.max(40, Math.floor(width / 13)));
+                drops = Array.from({ length: count }, () => makeDrop(true));
+            }
+
+            function drawFrame() {
+                ctx.clearRect(0, 0, width, height);
+
+                ctx.lineCap = 'round';
+                for (let i = 0; i < drops.length; i++) {
+                    const d = drops[i];
+                    ctx.beginPath();
+                    ctx.strokeStyle = `rgba(195, 224, 245, ${d.alpha})`;
+                    ctx.lineWidth = d.width;
+                    ctx.moveTo(d.x, d.y);
+                    ctx.lineTo(d.x + d.drift * 2.2, d.y + d.len);
+                    ctx.stroke();
+
+                    if (!reducedMotion) {
+                        d.x += d.drift;
+                        d.y += d.speed;
+                        if (d.y > height + 20) {
+                            if (d.depth > 0.65 && Math.random() < 0.35) {
+                                splashes.push({
+                                    x: d.x,
+                                    y: height - 2,
+                                    r: 1,
+                                    maxR: 6 + Math.random() * 8,
+                                    alpha: 0.22
+                                });
+                            }
+                            drops[i] = makeDrop(false);
+                        }
+                    }
+                }
+
+                for (let i = splashes.length - 1; i >= 0; i--) {
+                    const s = splashes[i];
+                    ctx.beginPath();
+                    ctx.strokeStyle = `rgba(195, 224, 245, ${s.alpha})`;
+                    ctx.lineWidth = 1;
+                    ctx.ellipse(s.x, s.y, s.r * 1.8, s.r * 0.5, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    s.r += 0.35;
+                    s.alpha -= 0.012;
+                    if (s.alpha <= 0 || s.r >= s.maxR) {
+                        splashes.splice(i, 1);
+                    }
+                }
+
+                if (!reducedMotion) {
+                    requestAnimationFrame(drawFrame);
+                }
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            drawFrame();
         }
 
-        function updateHighScore() {
-            const highScore = localStorage.getItem('kaomoji-high-score') || 0;
-            if (score > highScore) {
-                localStorage.setItem('kaomoji-high-score', score);
-                alert(`New high score: ${score}!`);
-            }
-        }
-
-        // Create rain effect
-        function createRain() {
-            const rainCount = 50;
-            for (let i = 0; i < rainCount; i++) {
-                const drop = document.createElement('div');
-                drop.className = 'rain';
-                drop.style.left = `${Math.random() * 100}%`;
-                drop.style.animationDuration = `${Math.random() * 1 + 0.5}s`;
-                drop.style.animationDelay = `${Math.random() * 2}s`;
-                document.body.appendChild(drop);
-            }
-        }
-
-        createRain();
-        startGame();
+        /* Initialize */
+        updateSoundButtons();
+        setScreen('intro');
+        initRain();
     </script>
 </body>
-    </html>
+</html>

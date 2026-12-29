@@ -104,7 +104,9 @@
             z-index: 1;
             width: 100%;
             max-width: 540px;
-            background: var(--surface);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 42%),
+                var(--surface);
             backdrop-filter: blur(22px) saturate(135%);
             -webkit-backdrop-filter: blur(22px) saturate(135%);
             border: 1px solid var(--line);
@@ -237,9 +239,9 @@
 
         .intro-mascot {
             font-family: var(--font-kaomoji);
-            font-size: clamp(2rem, 6vw, 2.55rem);
+            font-size: clamp(1.9rem, 5.5vw, 2.4rem);
             color: var(--ink);
-            margin: 4px 0 22px;
+            margin: 0 0 14px;
             letter-spacing: 0.02em;
             display: inline-block;
             animation: gentleBob 4.2s ease-in-out infinite;
@@ -254,7 +256,7 @@
 
         .intro-title {
             font-family: var(--font-display);
-            font-size: clamp(2rem, 6.2vw, 2.6rem);
+            font-size: clamp(1.95rem, 6vw, 2.45rem);
             font-weight: 500;
             line-height: 1.08;
             letter-spacing: -0.025em;
@@ -263,17 +265,17 @@
         }
 
         .intro-author {
-            margin: 8px 0 0;
-            font-size: 0.85rem;
+            margin: 6px 0 0;
+            font-size: 0.84rem;
             color: var(--ink-muted);
             font-weight: 500;
         }
 
         .intro-desc {
-            margin: 18px auto 26px;
-            max-width: 36ch;
-            font-size: 0.98rem;
-            line-height: 1.55;
+            margin: 12px auto 18px;
+            max-width: 38ch;
+            font-size: 0.94rem;
+            line-height: 1.5;
             color: var(--ink-soft);
         }
 
@@ -297,10 +299,171 @@
         }
 
         .best-line {
-            margin-top: 14px;
+            margin-top: 12px;
             font-size: 0.84rem;
             color: var(--amber);
             font-weight: 600;
+            min-height: 1.2em;
+        }
+
+        /* Mode selector */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin: 0 auto 22px;
+            max-width: 420px;
+            text-align: left;
+        }
+
+        .mode-card {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--line);
+            background: var(--surface-raised);
+            color: var(--ink-soft);
+            transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-out);
+        }
+
+        .mode-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--line-strong);
+            color: var(--ink);
+            transform: translateY(-1px);
+        }
+
+        .mode-card:active {
+            transform: scale(0.985);
+        }
+
+        .mode-card.is-selected {
+            background: var(--rain-soft);
+            border-color: rgba(126, 196, 232, 0.55);
+            color: var(--ink);
+        }
+
+        .mode-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .mode-card-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .mode-card-icon {
+            width: 15px;
+            height: 15px;
+            color: var(--ink-muted);
+            flex-shrink: 0;
+            transition: color 0.18s ease;
+        }
+
+        .mode-card.is-selected .mode-card-icon {
+            color: var(--rain);
+        }
+
+        .mode-card-sub {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            line-height: 1.3;
+        }
+
+        .mode-card.is-selected .mode-card-sub {
+            color: var(--ink-soft);
+        }
+
+        .zen-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--sage);
+            background: var(--sage-soft);
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+        }
+
+        .speed-clock {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--rain);
+            background: var(--rain-soft);
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            transition: color 0.25s ease, background 0.25s ease;
+        }
+
+        .speed-clock.is-warn {
+            color: var(--amber);
+            background: var(--amber-soft);
+        }
+
+        .speed-clock.is-danger {
+            color: var(--coral);
+            background: var(--coral-soft);
+            animation: softPulse 0.9s ease-in-out infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.68; }
+        }
+
+        .score-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .score-pop {
+            position: absolute;
+            top: 0;
+            left: calc(100% + 8px);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--sage);
+            white-space: nowrap;
+            pointer-events: none;
+            animation: scoreFloat 0.85s var(--ease-out) forwards;
+        }
+
+        @keyframes scoreFloat {
+            0% { opacity: 0; transform: translateY(4px) scale(0.9); }
+            20% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        .end-mode-label {
+            margin: 0 0 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--rain);
+        }
+
+        .copy-feedback {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--sage);
             min-height: 1.2em;
         }
 
@@ -989,7 +1152,39 @@
                     <div class="intro-mascot" aria-hidden="true">(︶︹︺) ☂</div>
                     <h1 class="intro-title">These Rainy Days</h1>
                     <p class="intro-author">Written by Victor</p>
-                    <p class="intro-desc">Read the expression, guess the mood before the raindrop timer runs out, and chain streaks for bonus points.</p>
+                    <p class="intro-desc" id="intro-desc">Read the expression, guess the mood before the raindrop timer runs out, and chain streaks for bonus points.</p>
+
+                    <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="Choose game mode">
+                        <button type="button" class="mode-card is-selected" data-mode="classic" role="radio" aria-checked="true">
+                            <span class="mode-card-top">
+                                <span class="mode-card-name">Classic</span>
+                                <svg class="mode-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 16v5"/></svg>
+                            </span>
+                            <span class="mode-card-sub">20 rounds · 3 lives</span>
+                        </button>
+                        <button type="button" class="mode-card" data-mode="speed" role="radio" aria-checked="false">
+                            <span class="mode-card-top">
+                                <span class="mode-card-name">Speed Run</span>
+                                <svg class="mode-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </span>
+                            <span class="mode-card-sub">60s blitz · 6s timer</span>
+                        </button>
+                        <button type="button" class="mode-card" data-mode="survival" role="radio" aria-checked="false">
+                            <span class="mode-card-top">
+                                <span class="mode-card-name">Survival</span>
+                                <svg class="mode-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </span>
+                            <span class="mode-card-sub">1 life · faster timer</span>
+                        </button>
+                        <button type="button" class="mode-card" data-mode="chill" role="radio" aria-checked="false">
+                            <span class="mode-card-top">
+                                <span class="mode-card-name">Chill</span>
+                                <svg class="mode-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+                            </span>
+                            <span class="mode-card-sub">No timer · zen play</span>
+                        </button>
+                    </div>
+
                     <button type="button" id="start-btn" class="btn-primary">
                         <span>Start Game</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -997,15 +1192,7 @@
                         </svg>
                     </button>
                     <div class="best-line" id="intro-best"></div>
-                    <div class="intro-meta" aria-label="Game rules">
-                        <span>20 rounds</span>
-                        <span class="meta-dot" aria-hidden="true"></span>
-                        <span>3 lives</span>
-                        <span class="meta-dot" aria-hidden="true"></span>
-                        <span>3 hints</span>
-                        <span class="meta-dot" aria-hidden="true"></span>
-                        <span>10s timer</span>
-                    </div>
+                    <div class="intro-meta" id="intro-meta" aria-label="Game rules"></div>
                 </div>
             </section>
 
@@ -1014,13 +1201,13 @@
                 <header class="game-hud">
                     <div class="hud-left">
                         <div class="hud-stat">
-                            <span class="hud-label">Round</span>
+                            <span class="hud-label" id="round-label">Round</span>
                             <span class="hud-value" id="round-display">1 <span class="muted">/ 20</span></span>
                         </div>
                         <div class="hud-divider" aria-hidden="true"></div>
                         <div class="hud-stat">
                             <span class="hud-label">Score</span>
-                            <span class="hud-value">
+                            <span class="hud-value score-wrap" id="score-wrap">
                                 <span id="score-display">0</span>
                                 <span class="streak-tag" id="streak-tag" aria-label="Current streak"></span>
                             </span>
@@ -1028,20 +1215,22 @@
                     </div>
 
                     <div class="hud-right">
+                        <span class="speed-clock is-hidden" id="speed-clock" aria-label="Time left in Speed Run">60s</span>
+                        <span class="zen-badge is-hidden" id="zen-badge" aria-label="Chill mode, no lives lost">Zen</span>
                         <div class="lives-row" id="lives-display" aria-label="Lives remaining"></div>
                         <button type="button" class="icon-btn sound-toggle" aria-label="Toggle sound" title="Toggle sound"></button>
                     </div>
                 </header>
 
-                <div class="top-progress" aria-hidden="true">
+                <div class="top-progress" id="top-progress" aria-hidden="true">
                     <div class="top-progress-fill" id="progress"></div>
                 </div>
 
                 <div class="kaomoji-stage" id="kaomoji-stage">
-                    <p class="stage-prompt">What mood is this face?</p>
+                    <p class="stage-prompt" id="stage-prompt">What mood is this face?</p>
                     <p id="kaomoji" aria-label="Kaomoji expression"></p>
                     <p id="result" aria-live="polite"></p>
-                    <div class="timer-row" aria-label="Round timer">
+                    <div class="timer-row" id="timer-row" aria-label="Round timer">
                         <div class="timer-track">
                             <div class="timer-fill" id="timer-fill"></div>
                         </div>
@@ -1079,6 +1268,7 @@
 
                 <div class="end-body">
                     <div class="end-kaomoji" id="end-kaomoji" aria-hidden="true"></div>
+                    <p class="end-mode-label" id="end-mode-label">Classic</p>
                     <h2 class="end-title" id="end-title"></h2>
                     <p class="end-subtitle" id="end-subtitle"></p>
                     <p class="end-record" id="end-record"></p>
@@ -1104,8 +1294,10 @@
 
                     <div class="end-actions">
                         <button type="button" id="play-again-btn" class="btn-primary">Play Again</button>
-                        <button type="button" id="home-btn" class="btn-secondary">Title</button>
+                        <button type="button" id="copy-score-btn" class="btn-secondary">Share</button>
+                        <button type="button" id="home-btn" class="btn-secondary">Modes</button>
                     </div>
+                    <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
                 </div>
             </section>
         </div>
@@ -1116,58 +1308,138 @@
     </p>
 
     <script>
+        // Curated, zero-duplicate kaomoji dictionary — each mood has visually distinct cues.
         const kaomojiDict = {
-            "happy": ["(´･ω･`)", "(≧▽≦)", "(^▽^)", "(*^‿^*)", "ヽ(♡‿♡)ノ", "(⌒‿⌒)", "(*¯︶¯*)", "ヽ(•‿•)ノ"],
-            "sad": ["(´；ω；`)", "(╥_╥)", "(T_T)", "(；へ：)", "(╯︵╰,)", "(っ˘̩╭╮˘̩)っ", "( ˘･_･˘)", "ಥ_ಥ"],
-            "angry": ["(╬ಠ益ಠ)", "(>_<)", "(눈_눈)", "(-_-｡)", "ヽ(`⌒´メ)ノ", "ᕙ(⇀‸↼‶)ᕗ", "(╬ Ò﹏Ó)"],
-            "confused": ["(・・ ) ?", "(￣ω￣;)", "(-_-;)・・・", "(≧ヘ≦　)", "┐('～`;)┌", "(・_・ヾ", "｢(ﾟﾍﾟ)"],
-            "driving": ["ᕦ(ò_óˇ)ᕤ", "(づ￣ ³￣)づ", "┌(┌^o^)┐", "ε=ε=ε=ε=┌(;￣▽￣)┘"],
-            "birthday": ["♪ヽ(^ᴗ^)ノ♪", "(≧◡≦)", "ヾ(^▽^*)))", "☆*:.｡.o(≧▽≦)o.｡.:*☆"],
-            "singing": ["ヾ(⌐■_■)ノ♪", "ヘ(^_^ヘ)", "♪┗(＾0＾)┓♪", "♪(┌・。・)┌"],
-            "surprised": ["(°o°)", "(⊙_⊙)", "(°ロ°) !", "(⊙⊙)(☉_☉)", "щ(゜ロ゜щ)", "(ﾟﾛﾟ)"],
-            "love": ["(♡‿♡)", "(๑♡⌓♡๑)", "(♥ω♥*)", "(´∀｀)♡", "( ˘ ³˘)♥", "(◍•ᴗ•◍)❤"],
-            "sleepy": ["(￣ω￣) zzz", "(∪｡∪)｡｡｡zzz", "( ु⁎ᴗ_ᴗ⁎)ु.｡oO", "(ᴗ˳ᴗ)"],
-            "studying": ["(￣へ￣)", "(⌐■_■)", "φ(．．;)", "( ﾟдﾟ)"],
-            "gaming": ["(╯°□°）╯︵ ┻━┻", "┬──┬◡ﾉ(° -°ﾉ)", "(｀-´)>", "ヽ(^o^)ノ"],
-            "cooking": ["(੭ ･ᴗ･)੭", "(っ˘ڡ˘ς)", "♨o(>_<)o♨", "( ・ω・)o-{{[〃]"],
-            "exercising": ["ᕦ(ò_óˇ)ᕤ", "ᕙ(⇀‸↼‶)ᕗ", "(ﾉ´♡´)ﾉ*♪", "୧༼ಠ益ಠ༽୨"],
-            "rainy day": ["(;﹏;)", "☔(ಥ_ಥ)☔", "(ू˃̣̣̣̣̣̣︿˂̣̣̣̣̣̣ ू)", "(◕︵◕)"],
-            "sneezing": ["(っ⇀⑃↼)っ", "ヾ(≧へ≦)〃", "(;￣ー￣川", "(╯°□°）╯"],
-            "reading": ["(⌐■_■)", "(ノ_<。)", "(-_-;)・・・", "(⊃｡•́‿•̀｡)⊃"]
+            "happy": ["(≧▽≦)", "(^▽^)", "(*^‿^*)", "(⌒‿⌒)", "(*¯︶¯*)", "ヽ(•‿•)ノ", "(＾◡＾)", "(´▽｀)"],
+            "sad": ["(´；ω；`)", "(╥_╥)", "(T_T)", "(；へ：)", "(╯︵╰,)", "(っ˘̩╭╮˘̩)っ", "(｡•́︿•̀｡)", "ಥ_ಥ"],
+            "angry": ["(╬ಠ益ಠ)", "(╬ Ò﹏Ó)", "ヽ(`⌒´メ)ノ", "(ノಠ益ಠ)ノ", "(｀Д´*)", "୧(๑•̀ᗝ•́)૭", "(눈_눈)"],
+            "confused": ["(・・ ) ?", "(・_・?)", "┐('～`;)┌", "(・_・ヾ", "｢(ﾟﾍﾟ)", "(￣ω￣;)", "(-_-;)・・・"],
+            "surprised": ["(°o°)", "(⊙_⊙)", "(°ロ°) !", "(ﾟﾛﾟ)", "(°◇°)", "щ(゜ロ゜щ)"],
+            "love": ["(♡‿♡)", "(๑♡⌓♡๑)", "(♥ω♥*)", "(´∀｀)♡", "( ˘ ³˘)♥", "(◍•ᴗ•◍)❤", "ヽ(♡‿♡)ノ", "(づ￣ ³￣)づ"],
+            "sleepy": ["(￣ω￣) zzz", "(∪｡∪)｡｡｡zzz", "( ु⁎ᴗ_ᴗ⁎)ु.｡oO", "(－_－) zzZ", "(-_-)..zzZ", "(´〜｀*) zzz"],
+            "singing": ["♪ヽ(^ᴗ^)ノ♪", "ヾ(￣▽￣)ノ♪", "♪┗(＾0＾)┓♪", "♪(┌・。・)┌", "ヽ(o^ ^o)ﾉ♪", "(〜￣▽￣)〜♪"],
+            "celebrating": ["☆*:.｡.o(≧▽≦)o.｡.:*☆", "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", "＼(＾▽＾)／", "ヾ(≧▽≦*)o", "⸜(｡˃ ᵕ ˂ )⸝"],
+            "cool": ["(⌐■_■)", "( •_•)>⌐■-■", "(¬_¬ )", "(¬‿¬)", "d(>_・ )"],
+            "strong": ["ᕦ(ò_óˇ)ᕤ", "ᕙ(⇀‸↼‶)ᕗ", "୧༼ಠ益ಠ༽୨", "ᕙ( •̀ ᗜ •́ )ᕗ"],
+            "shy": ["(*/ω＼*)", "(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)", "(〃▽〃)", "(つω`*)", "(｡>﹏<｡)"],
+            "shrug": ["¯\\_(ツ)_/¯", "╮(╯▽╰)╭", "¯\\(°_o)/¯", "┐(￣ヘ￣)┌", "╮(. ❛ ᴗ ❛.)╭"],
+            "rainy day": ["☔(ಥ_ಥ)☔", "☂(´･_･`)☂", "☔(︶︹︺)", "(;﹏;) ☂", "☂( ˘･_･˘)"],
+            "yummy": ["(っ˘ڡ˘ς)", "( º﹃º )", "(￣～￣)嚼嚼", "( *´ސު｀*)", "(ˆڡˆ)"],
+            "studying": ["φ(．．;)", "( ˘▽˘)っφ", "___φ(•ᴗ• )", "φ(°ρ°*)メ"],
+            "running": ["ε=ε=ε=ε=┌(;￣▽￣)┘", "ᕕ( ᐛ )ᕗ", "=͟͟͞͞( •̀д•́)", "C= C= C= C=┌(;・ω・)┘"],
+            "hugging": ["(っ´▽`)っ", "(づ｡◕‿‿◕｡)づ", "⊂(・﹏・⊂)", "ʕっ•ᴥ•ʔっ", "╰(*´︶`*)╯"]
         };
 
-        const TOTAL_QUESTIONS = 20;
-        const WINNING_SCORE = 15;
-        const MAX_LIVES = 3;
-        const MAX_HINTS = 3;
-        const ROUND_SECONDS = 10;
-        const NEXT_DELAY_MS = 1250;
-        const HIGH_SCORE_KEY = 'kaomoji-high-score';
+        const GAME_MODES = {
+            classic: {
+                id: 'classic',
+                name: 'Classic',
+                desc: 'Read the expression, guess the mood before the raindrop timer runs out, and chain streaks for bonus points.',
+                meta: ['20 rounds', '3 lives', '3 hints', '10s timer'],
+                totalQuestions: 20,
+                winningScore: 15,
+                lives: 3,
+                hints: 3,
+                roundSeconds: 10,
+                globalSeconds: 0,
+                adaptiveTimer: false,
+                zen: false,
+                nextDelayMs: 1150,
+                storageKey: 'kaomoji-high-score-classic'
+            },
+            speed: {
+                id: 'speed',
+                name: 'Speed Run',
+                desc: 'A fast 60-second blitz. Chain quick answers to rack up streak bonuses before the minute runs out.',
+                meta: ['60s total', '3 lives', '2 hints', '6s per face'],
+                totalQuestions: Infinity,
+                winningScore: 12,
+                lives: 3,
+                hints: 2,
+                roundSeconds: 6,
+                globalSeconds: 60,
+                adaptiveTimer: false,
+                zen: false,
+                nextDelayMs: 650,
+                storageKey: 'kaomoji-high-score-speed'
+            },
+            survival: {
+                id: 'survival',
+                name: 'Survival',
+                desc: 'One life, endless faces, and a timer that speeds up as your streak grows. How long can you last?',
+                meta: ['Endless', '1 life', '1 hint', '10s → 4s timer'],
+                totalQuestions: Infinity,
+                winningScore: 10,
+                lives: 1,
+                hints: 1,
+                roundSeconds: 10,
+                globalSeconds: 0,
+                adaptiveTimer: true,
+                zen: false,
+                nextDelayMs: 950,
+                storageKey: 'kaomoji-high-score-survival'
+            },
+            chill: {
+                id: 'chill',
+                name: 'Chill',
+                desc: 'No timer, no pressure, unlimited hints. Curl up by the window and learn each face at your own pace.',
+                meta: ['15 rounds', 'No lives lost', '∞ hints', 'Untimed'],
+                totalQuestions: 15,
+                winningScore: 10,
+                lives: Infinity,
+                hints: Infinity,
+                roundSeconds: 0,
+                globalSeconds: 0,
+                adaptiveTimer: false,
+                zen: true,
+                nextDelayMs: 1050,
+                storageKey: 'kaomoji-high-score-chill'
+            }
+        };
+
+        const LEGACY_HIGH_SCORE_KEY = 'kaomoji-high-score';
         const SOUND_KEY = 'kaomoji-sound-enabled';
+        const MODE_KEY = 'kaomoji-selected-mode';
 
         const HEART_SVG = `<svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
         const SOUND_ON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
         const SOUND_OFF_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
 
+        // Migrate legacy Classic high score once if present
+        (function migrateLegacyScore() {
+            const legacy = parseInt(localStorage.getItem(LEGACY_HIGH_SCORE_KEY) || '0', 10);
+            const currentClassic = parseInt(localStorage.getItem(GAME_MODES.classic.storageKey) || '0', 10);
+            if (legacy > currentClassic) {
+                localStorage.setItem(GAME_MODES.classic.storageKey, String(legacy));
+            }
+        })();
+
+        const savedMode = localStorage.getItem(MODE_KEY);
         const state = {
             screen: 'intro',
+            modeId: savedMode && GAME_MODES[savedMode] ? savedMode : 'classic',
             currentEmotion: '',
             lastKaomoji: '',
+            lastEmotion: '',
             choices: [],
             score: 0,
             correctCount: 0,
             questionsAsked: 0,
-            lives: MAX_LIVES,
+            lives: 3,
             streak: 0,
             bestStreak: 0,
-            hintsLeft: MAX_HINTS,
+            hintsLeft: 3,
             hintUsedThisRound: false,
             locked: false,
-            timeLeft: ROUND_SECONDS,
+            roundDuration: 10,
+            timeLeft: 10,
+            globalTimeLeft: 60,
             timerId: null,
+            globalTimerId: null,
             nextRoundId: null,
             soundEnabled: localStorage.getItem(SOUND_KEY) !== 'false',
-            audioCtx: null
+            audioCtx: null,
+            lastEndSummary: null
         };
 
         const els = {
@@ -1176,21 +1448,32 @@
                 game: document.getElementById('screen-game'),
                 end: document.getElementById('screen-end')
             },
-            progress: document.getElementById('progress'),
+            introDesc: document.getElementById('intro-desc'),
+            introMeta: document.getElementById('intro-meta'),
             introBest: document.getElementById('intro-best'),
+            modeGrid: document.getElementById('mode-grid'),
+            topProgress: document.getElementById('top-progress'),
+            progress: document.getElementById('progress'),
+            roundLabel: document.getElementById('round-label'),
             roundDisplay: document.getElementById('round-display'),
+            scoreWrap: document.getElementById('score-wrap'),
             scoreDisplay: document.getElementById('score-display'),
             streakTag: document.getElementById('streak-tag'),
+            speedClock: document.getElementById('speed-clock'),
+            zenBadge: document.getElementById('zen-badge'),
             livesDisplay: document.getElementById('lives-display'),
             stage: document.getElementById('kaomoji-stage'),
+            stagePrompt: document.getElementById('stage-prompt'),
             kaomoji: document.getElementById('kaomoji'),
             result: document.getElementById('result'),
+            timerRow: document.getElementById('timer-row'),
             timerFill: document.getElementById('timer-fill'),
             timerText: document.getElementById('timer-text'),
             buttons: document.getElementById('buttons'),
             hintBtn: document.getElementById('hint-btn'),
             hintCount: document.getElementById('hint-count'),
             endKaomoji: document.getElementById('end-kaomoji'),
+            endModeLabel: document.getElementById('end-mode-label'),
             endTitle: document.getElementById('end-title'),
             endSubtitle: document.getElementById('end-subtitle'),
             endRecord: document.getElementById('end-record'),
@@ -1198,8 +1481,14 @@
             statAccuracy: document.getElementById('stat-accuracy'),
             statStreak: document.getElementById('stat-streak'),
             statBest: document.getElementById('stat-best'),
+            copyScoreBtn: document.getElementById('copy-score-btn'),
+            copyFeedback: document.getElementById('copy-feedback'),
             soundToggles: Array.from(document.querySelectorAll('.sound-toggle'))
         };
+
+        function getMode() {
+            return GAME_MODES[state.modeId] || GAME_MODES.classic;
+        }
 
         function shuffle(list) {
             const arr = list.slice();
@@ -1210,9 +1499,35 @@
             return arr;
         }
 
-        function getHighScore() {
-            const saved = parseInt(localStorage.getItem(HIGH_SCORE_KEY) || '0', 10);
+        function getHighScore(modeId = state.modeId) {
+            const mode = GAME_MODES[modeId] || GAME_MODES.classic;
+            const saved = parseInt(localStorage.getItem(mode.storageKey) || '0', 10);
             return Number.isFinite(saved) && saved > 0 ? saved : 0;
+        }
+
+        function renderIntroMode() {
+            const mode = getMode();
+            els.introDesc.textContent = mode.desc;
+            els.introMeta.innerHTML = mode.meta
+                .map(item => `<span>${item}</span>`)
+                .join('<span class="meta-dot" aria-hidden="true"></span>');
+
+            const best = getHighScore(mode.id);
+            els.introBest.textContent = best > 0 ? `${mode.name} best: ${best}` : '';
+
+            Array.from(els.modeGrid.querySelectorAll('.mode-card')).forEach(card => {
+                const selected = card.dataset.mode === mode.id;
+                card.classList.toggle('is-selected', selected);
+                card.setAttribute('aria-checked', String(selected));
+            });
+        }
+
+        function selectMode(modeId) {
+            if (!GAME_MODES[modeId]) return;
+            state.modeId = modeId;
+            localStorage.setItem(MODE_KEY, modeId);
+            renderIntroMode();
+            playTone('hint');
         }
 
         function setScreen(name) {
@@ -1223,8 +1538,7 @@
             });
             if (name === 'intro') {
                 els.progress.style.width = '0%';
-                const best = getHighScore();
-                els.introBest.textContent = best > 0 ? `Best score: ${best}` : '';
+                renderIntroMode();
             }
         }
 
@@ -1232,6 +1546,10 @@
             if (state.timerId) {
                 clearInterval(state.timerId);
                 state.timerId = null;
+            }
+            if (state.globalTimerId) {
+                clearInterval(state.globalTimerId);
+                state.globalTimerId = null;
             }
             if (state.nextRoundId) {
                 clearTimeout(state.nextRoundId);
@@ -1275,7 +1593,7 @@
                     tone(240, 0, 0.18, 0.05, 'triangle');
                     tone(190, 0.09, 0.24, 0.045, 'triangle');
                 } else if (type === 'hint') {
-                    tone(440, 0, 0.12, 0.035);
+                    tone(440, 0, 0.11, 0.032);
                 } else if (type === 'win') {
                     tone(523.25, 0, 0.2, 0.055);
                     tone(659.25, 0.09, 0.2, 0.055);
@@ -1303,25 +1621,69 @@
             if (state.soundEnabled) playTone('hint');
         }
 
+        function showScorePop(amount) {
+            const pop = document.createElement('span');
+            pop.className = 'score-pop';
+            pop.textContent = `+${amount}`;
+            els.scoreWrap.appendChild(pop);
+            setTimeout(() => pop.remove(), 900);
+        }
+
         function renderLives() {
+            const mode = getMode();
+            if (mode.zen) {
+                els.livesDisplay.classList.add('is-hidden');
+                els.zenBadge.classList.remove('is-hidden');
+                return;
+            }
+            els.zenBadge.classList.add('is-hidden');
+            els.livesDisplay.classList.remove('is-hidden');
+
             let html = '';
-            for (let i = 0; i < MAX_LIVES; i++) {
+            for (let i = 0; i < mode.lives; i++) {
                 html += i < state.lives
                     ? HEART_SVG
                     : HEART_SVG.replace('heart-icon', 'heart-icon is-lost');
             }
             els.livesDisplay.innerHTML = html;
-            els.livesDisplay.setAttribute('aria-label', `${state.lives} of ${MAX_LIVES} lives remaining`);
+            els.livesDisplay.setAttribute('aria-label', `${state.lives} of ${mode.lives} lives remaining`);
+        }
+
+        function renderSpeedClock() {
+            const mode = getMode();
+            if (!mode.globalSeconds) {
+                els.speedClock.classList.add('is-hidden');
+                return;
+            }
+            els.speedClock.classList.remove('is-hidden');
+            els.speedClock.textContent = `${state.globalTimeLeft}s`;
+            els.speedClock.classList.toggle('is-warn', state.globalTimeLeft <= 15 && state.globalTimeLeft > 8);
+            els.speedClock.classList.toggle('is-danger', state.globalTimeLeft <= 8);
         }
 
         function updateHud() {
+            const mode = getMode();
             const currentRound = state.locked
-                ? Math.max(1, Math.min(state.questionsAsked, TOTAL_QUESTIONS))
-                : Math.min(state.questionsAsked + 1, TOTAL_QUESTIONS);
-            els.roundDisplay.innerHTML = `${currentRound} <span class="muted">/ ${TOTAL_QUESTIONS}</span>`;
-            els.scoreDisplay.textContent = String(state.score);
-            els.progress.style.width = `${(state.questionsAsked / TOTAL_QUESTIONS) * 100}%`;
+                ? Math.max(1, Math.min(state.questionsAsked, Number.isFinite(mode.totalQuestions) ? mode.totalQuestions : state.questionsAsked))
+                : (Number.isFinite(mode.totalQuestions)
+                    ? Math.min(state.questionsAsked + 1, mode.totalQuestions)
+                    : state.questionsAsked + 1);
 
+            if (Number.isFinite(mode.totalQuestions)) {
+                els.roundLabel.textContent = 'Round';
+                els.roundDisplay.innerHTML = `${currentRound} <span class="muted">/ ${mode.totalQuestions}</span>`;
+                els.progress.style.width = `${(state.questionsAsked / mode.totalQuestions) * 100}%`;
+            } else if (mode.globalSeconds > 0) {
+                els.roundLabel.textContent = 'Faces';
+                els.roundDisplay.textContent = String(state.questionsAsked);
+                els.progress.style.width = `${((mode.globalSeconds - state.globalTimeLeft) / mode.globalSeconds) * 100}%`;
+            } else {
+                els.roundLabel.textContent = 'Round';
+                els.roundDisplay.textContent = String(currentRound);
+                els.progress.style.width = '100%';
+            }
+
+            els.scoreDisplay.textContent = String(state.score);
             if (state.streak >= 2) {
                 els.streakTag.textContent = `${state.streak}×`;
                 els.streakTag.classList.add('is-visible');
@@ -1330,17 +1692,29 @@
             }
 
             renderLives();
-            els.hintCount.textContent = String(state.hintsLeft);
+            renderSpeedClock();
+
+            els.hintCount.textContent = Number.isFinite(mode.hints) ? String(state.hintsLeft) : '∞';
             els.hintBtn.disabled = state.locked || state.hintUsedThisRound || state.hintsLeft <= 0;
         }
 
+        function getRoundDuration() {
+            const mode = getMode();
+            if (!mode.roundSeconds) return 0;
+            if (mode.adaptiveTimer) {
+                return Math.max(4, mode.roundSeconds - Math.floor(state.streak / 2));
+            }
+            return mode.roundSeconds;
+        }
+
         function renderTimer() {
-            const pct = Math.max(0, Math.min(100, (state.timeLeft / ROUND_SECONDS) * 100));
+            const dur = state.roundDuration || 1;
+            const pct = Math.max(0, Math.min(100, (state.timeLeft / dur) * 100));
             els.timerFill.style.width = `${pct}%`;
             els.timerText.textContent = `${state.timeLeft}s`;
 
-            const isDanger = state.timeLeft <= 3;
-            const isWarn = state.timeLeft <= 5 && state.timeLeft > 3;
+            const isDanger = state.timeLeft <= Math.min(3, Math.ceil(dur * 0.3));
+            const isWarn = !isDanger && state.timeLeft <= Math.ceil(dur * 0.55);
 
             els.timerFill.classList.toggle('is-danger', isDanger);
             els.timerFill.classList.toggle('is-warn', isWarn);
@@ -1348,9 +1722,20 @@
             els.timerText.classList.toggle('is-warn', isWarn);
         }
 
-        function startTimer() {
+        function startRoundTimer() {
             clearInterval(state.timerId);
-            state.timeLeft = ROUND_SECONDS;
+            state.timerId = null;
+
+            const dur = getRoundDuration();
+            state.roundDuration = dur;
+
+            if (!dur) {
+                els.timerRow.classList.add('is-hidden');
+                return;
+            }
+
+            els.timerRow.classList.remove('is-hidden');
+            state.timeLeft = dur;
             els.timerFill.style.transition = 'none';
             renderTimer();
             void els.timerFill.offsetWidth;
@@ -1367,23 +1752,57 @@
             }, 1000);
         }
 
+        function startGlobalTimer() {
+            clearInterval(state.globalTimerId);
+            state.globalTimerId = null;
+            const mode = getMode();
+            if (!mode.globalSeconds) return;
+
+            state.globalTimeLeft = mode.globalSeconds;
+            renderSpeedClock();
+
+            state.globalTimerId = setInterval(() => {
+                state.globalTimeLeft = Math.max(0, state.globalTimeLeft - 1);
+                renderSpeedClock();
+                els.progress.style.width = `${((mode.globalSeconds - state.globalTimeLeft) / mode.globalSeconds) * 100}%`;
+                if (state.globalTimeLeft <= 0) {
+                    clearTimers();
+                    endGame(false, true);
+                }
+            }, 1000);
+        }
+
         function startGame() {
             clearTimers();
+            const mode = getMode();
             state.score = 0;
             state.correctCount = 0;
             state.questionsAsked = 0;
-            state.lives = MAX_LIVES;
+            state.lives = mode.lives;
             state.streak = 0;
             state.bestStreak = 0;
-            state.hintsLeft = MAX_HINTS;
+            state.hintsLeft = mode.hints;
             state.lastKaomoji = '';
+            state.lastEmotion = '';
+            state.globalTimeLeft = mode.globalSeconds;
+            els.copyFeedback.textContent = '';
+
+            els.topProgress.classList.toggle('is-hidden', !Number.isFinite(mode.totalQuestions) && !mode.globalSeconds);
+            els.stagePrompt.textContent = mode.zen ? 'Take your time — what mood is this?' : 'What mood is this face?';
+
             setScreen('game');
+            startGlobalTimer();
             nextRound();
         }
 
         function nextRound() {
-            if (state.questionsAsked >= TOTAL_QUESTIONS || state.lives <= 0) {
-                endGame();
+            const mode = getMode();
+            if (
+                state.questionsAsked >= mode.totalQuestions ||
+                state.lives <= 0 ||
+                (mode.globalSeconds > 0 && state.globalTimeLeft <= 0)
+            ) {
+                endGame(false, mode.globalSeconds > 0 && state.globalTimeLeft <= 0);
                 return;
             }
 
@@ -1391,7 +1810,9 @@
             state.hintUsedThisRound = false;
 
             const emotions = Object.keys(kaomojiDict);
-            state.currentEmotion = emotions[Math.floor(Math.random() * emotions.length)];
+            const emotionPool = emotions.filter(e => e !== state.lastEmotion);
+            state.currentEmotion = emotionPool[Math.floor(Math.random() * emotionPool.length)];
+            state.lastEmotion = state.currentEmotion;
 
             const pool = kaomojiDict[state.currentEmotion].filter(k => k !== state.lastKaomoji);
             const chosenKaomoji = pool[Math.floor(Math.random() * pool.length)];
@@ -1424,11 +1845,12 @@
             `).join('');
 
             updateHud();
-            startTimer();
+            startRoundTimer();
         }
 
         function checkAnswer(selectedEmotion) {
             if (state.locked || state.screen !== 'game') return;
+            const mode = getMode();
             state.locked = true;
             clearInterval(state.timerId);
             state.timerId = null;
@@ -1453,12 +1875,13 @@
             });
 
             if (isCorrect) {
-                state.score++;
                 state.correctCount++;
                 state.streak++;
                 state.bestStreak = Math.max(state.bestStreak, state.streak);
                 const bonus = Math.floor(state.streak / 3);
-                state.score += bonus;
+                const gained = 1 + bonus;
+                state.score += gained;
+                showScorePop(gained);
 
                 els.stage.classList.add('is-correct');
                 els.result.classList.add('is-correct');
@@ -1467,7 +1890,9 @@
                     : 'Spot on!';
                 playTone('correct');
             } else {
-                state.lives = Math.max(0, state.lives - 1);
+                if (!mode.zen) {
+                    state.lives = Math.max(0, state.lives - 1);
+                }
                 state.streak = 0;
 
                 els.stage.classList.add('is-wrong');
@@ -1479,12 +1904,15 @@
             }
 
             updateHud();
-            state.nextRoundId = setTimeout(nextRound, NEXT_DELAY_MS);
+            state.nextRoundId = setTimeout(nextRound, mode.nextDelayMs);
         }
 
         function useHint() {
             if (state.locked || state.hintUsedThisRound || state.hintsLeft <= 0 || state.screen !== 'game') return;
-            state.hintsLeft--;
+            const mode = getMode();
+            if (Number.isFinite(mode.hints)) {
+                state.hintsLeft--;
+            }
             state.hintUsedThisRound = true;
 
             const wrongButtons = shuffle(
@@ -1501,23 +1929,25 @@
             updateHud();
         }
 
-        function endGame(quitEarly = false) {
+        function endGame(quitEarly = false, timeUp = false) {
             clearTimers();
+            const mode = getMode();
             state.locked = true;
-            els.progress.style.width = `${(state.questionsAsked / TOTAL_QUESTIONS) * 100}%`;
 
-            const prevBest = getHighScore();
+            const prevBest = getHighScore(mode.id);
             const isNewRecord = state.score > prevBest;
             const bestScore = isNewRecord ? state.score : prevBest;
             if (isNewRecord) {
-                localStorage.setItem(HIGH_SCORE_KEY, String(state.score));
+                localStorage.setItem(mode.storageKey, String(state.score));
             }
 
             const accuracy = state.questionsAsked > 0
                 ? Math.round((state.correctCount / state.questionsAsked) * 100)
                 : 0;
 
+            els.endModeLabel.textContent = mode.name;
             els.endTitle.classList.remove('is-win', 'is-loss');
+            els.copyFeedback.textContent = '';
 
             if (quitEarly) {
                 els.endKaomoji.textContent = '( ˘･_･˘)';
@@ -1525,12 +1955,26 @@
                 els.endSubtitle.textContent = state.questionsAsked === 0
                     ? 'You stepped out before round 1. Jump back in whenever you like.'
                     : `You wrapped up after ${state.questionsAsked} ${state.questionsAsked === 1 ? 'round' : 'rounds'}. Ready for another go?`;
-            } else if (state.lives <= 0) {
+            } else if (timeUp) {
+                els.endKaomoji.textContent = 'ヽ(≧▽≦)ノ';
+                els.endTitle.textContent = "Time's up!";
+                els.endTitle.classList.toggle('is-win', state.score >= mode.winningScore);
+                els.endSubtitle.textContent = `You read ${state.correctCount} of ${state.questionsAsked} faces in 60 seconds.`;
+                if (state.score >= mode.winningScore) playTone('win');
+            } else if (!mode.zen && state.lives <= 0) {
                 els.endKaomoji.textContent = '(╥_╥)';
-                els.endTitle.textContent = 'Caught in the rain';
+                els.endTitle.textContent = mode.id === 'survival' ? 'Storm caught up' : 'Caught in the rain';
                 els.endTitle.classList.add('is-loss');
-                els.endSubtitle.textContent = `You ran out of lives on round ${state.questionsAsked}. Take a breath and try another shower.`;
-            } else if (state.score >= WINNING_SCORE) {
+                els.endSubtitle.textContent = mode.id === 'survival'
+                    ? `You survived ${state.correctCount} ${state.correctCount === 1 ? 'face' : 'faces'} before the storm hit.`
+                    : `You ran out of lives on round ${state.questionsAsked}. Take a breath and try another shower.`;
+            } else if (mode.zen) {
+                els.endKaomoji.textContent = '(*¯︶¯*)';
+                els.endTitle.textContent = 'Calm after the rain';
+                els.endTitle.classList.add('is-win');
+                els.endSubtitle.textContent = `You drifted through all ${state.questionsAsked} faces and matched ${state.correctCount}.`;
+                playTone('win');
+            } else if (state.score >= mode.winningScore) {
                 els.endKaomoji.textContent = 'ヽ(≧▽≦)ノ';
                 els.endTitle.textContent = 'Blue skies ahead!';
                 els.endTitle.classList.add('is-win');
@@ -1539,19 +1983,51 @@
             } else {
                 els.endKaomoji.textContent = '( ˘･_･˘)';
                 els.endTitle.textContent = 'A passing shower';
-                els.endSubtitle.textContent = `You finished all ${state.questionsAsked} rounds. Reach ${WINNING_SCORE} points to clear the storm.`;
+                els.endSubtitle.textContent = `You finished all ${state.questionsAsked} rounds. Reach ${mode.winningScore} points to clear the storm.`;
             }
 
-            els.endRecord.textContent = isNewRecord ? 'New personal best!' : '';
+            els.endRecord.textContent = isNewRecord ? `New ${mode.name} best!` : '';
             els.statScore.textContent = String(state.score);
             els.statAccuracy.textContent = `${accuracy}%`;
             els.statStreak.textContent = String(state.bestStreak);
             els.statBest.textContent = String(bestScore);
 
+            state.lastEndSummary = `These Rainy Days · ${mode.name} · Score ${state.score} · ${accuracy}% accuracy · Best streak ${state.bestStreak}`;
+
             setScreen('end');
         }
 
+        async function copyScore() {
+            if (!state.lastEndSummary) return;
+            const shareText = `${state.lastEndSummary} — https://victor-gold.github.io/KamojiMe/`;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(shareText);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = shareText;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                }
+                els.copyFeedback.textContent = 'Copied score to clipboard!';
+            } catch (_) {
+                els.copyFeedback.textContent = 'Could not copy automatically.';
+            }
+            setTimeout(() => {
+                if (state.screen === 'end') els.copyFeedback.textContent = '';
+            }, 2400);
+        }
+
         /* Event wiring */
+        els.modeGrid.addEventListener('click', (event) => {
+            const card = event.target.closest('.mode-card');
+            if (!card) return;
+            selectMode(card.dataset.mode);
+        });
         document.getElementById('start-btn').addEventListener('click', startGame);
         document.getElementById('play-again-btn').addEventListener('click', startGame);
         document.getElementById('home-btn').addEventListener('click', () => {
@@ -1559,6 +2035,7 @@
             setScreen('intro');
         });
         document.getElementById('quit-btn').addEventListener('click', () => endGame(true));
+        els.copyScoreBtn.addEventListener('click', copyScore);
         els.hintBtn.addEventListener('click', useHint);
         els.soundToggles.forEach(btn => btn.addEventListener('click', toggleSound));
 
